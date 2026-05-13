@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OSINT IP</title>
+
+<style>
+body {
+    margin: 0;
+    background: #0a0a0a;
+    font-family: Arial, sans-serif;
+    color: #eaeaea;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding-top: 80px;
+    text-align: center;
+}
+
+/* HEADER */
+h1 {
+    font-size: 28px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.sub {
+    font-size: 12px;
+    color: #777;
+    margin-top: 6px;
+    margin-bottom: 30px;
+}
+
+/* INPUT */
+.box {
+    display: flex;
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 14px;
+    padding: 10px;
+}
+
+input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 15px;
+    padding: 8px;
+}
+
+button {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2a2a2a;
+}
+
+/* RESULT */
+.result {
+    margin-top: 25px;
+    text-align: left;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 14px;
+    padding: 15px;
+    display: none;
+}
+
+.line {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.key {
+    color: #888;
+}
+.value {
+    color: #eaeaea;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Osint Architecture IP</h1>
+    <div class="sub">@Osintarchitecture</div>
+
+    <div class="box">
+        <input id="ip" placeholder="Enter IP address...">
+        <button onclick="search()">Search</button>
+    </div>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<script>
+async function search() {
+    let ip = document.getElementById("ip").value;
+    if (!ip) return;
+
+    let url = `https://api.ipinfo.io/lite/${ip}?token=b3add6c2c9537f`;
+
+    let res = await fetch(url);
+    let data = await res.json();
+
+    let r = document.getElementById("result");
+    r.style.display = "block";
+
+    r.innerHTML = `
+        <div class="line"><span class="key">IP:</span> <span class="value">${data.ip || "-"}</span></div>
+        <div class="line"><span class="key">Country:</span> <span class="value">${data.country || "-"}</span></div>
+        <div class="line"><span class="key">City:</span> <span class="value">${data.city || "-"}</span></div>
+        <div class="line"><span class="key">Region:</span> <span class="value">${data.region || "-"}</span></div>
+        <div class="line"><span class="key">Org:</span> <span class="value">${data.org || "-"}</span></div>
+        <div class="line"><span class="key">ASN:</span> <span class="value">${data.asn || "-"}</span></div>
+    `;
+}
+</script>
+
+</body>
+</html>
